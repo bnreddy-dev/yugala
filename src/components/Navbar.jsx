@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { AnimatedGithub, AnimatedSparkles } from './icons/AnimatedIcons'
+import { CATEGORIES } from '../data/categories'
 
-export default function Navbar() {
+export default function Navbar({ route = 'hub' }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -13,13 +14,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToAbout = () => {
+  const goHub = () => {
     setMobileMenuOpen(false)
-    const el = document.getElementById('about')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
+    window.location.hash = '#/'
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
+
+  const categoryLinkClasses = (slug) =>
+    `px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all ${
+      route === slug
+        ? 'text-radha-gold bg-radha-gold/10'
+        : 'text-washi-200 hover:text-white hover:bg-white/10'
+    }`
 
   return (
     <nav
@@ -31,9 +37,9 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between">
         {/* Brand Logo & Title */}
-        <div 
-          className="flex items-center gap-3 cursor-pointer group" 
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        <div
+          className="flex items-center gap-3 cursor-pointer group"
+          onClick={goHub}
         >
           <div className="w-10 h-10 rounded-xl overflow-hidden border border-washi-300/30 shadow-md group-hover:scale-105 group-hover:border-radha-gold transition-all duration-300 bg-cosmic-900 flex items-center justify-center">
             <img
@@ -46,40 +52,28 @@ export default function Navbar() {
             <span className="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-washi-100 flex items-center gap-2 group-hover:text-radha-gold transition-colors">
               YUGALA <span className="text-[10px] text-radha-gold font-mono tracking-widest uppercase font-semibold px-1.5 py-0.5 border border-radha-gold/40 rounded bg-cosmic-900/60">STUDIO</span>
             </span>
-            <span className="text-[10px] text-washi-400 font-mono tracking-wider hidden sm:inline">The Kalpa Saga Trilogy</span>
+            <span className="text-[10px] text-washi-400 font-mono tracking-wider hidden sm:inline">Stories, Comics &amp; Books</span>
           </div>
         </div>
 
-        {/* Desktop Quick Nav Links */}
-        <div className="hidden md:flex items-center gap-6">
-          <a
-            href="./reader-book03/index.html"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider text-white bg-red-600/90 hover:bg-red-500 font-bold transition-all shadow-md shadow-red-900/40"
-          >
-            <AnimatedSparkles className="w-3 h-3 text-radha-gold" />
-            <span>Book 03 <span className="text-[9px] opacity-80">(Finale)</span></span>
-          </a>
-
-          <a
-            href="./reader-book02/index.html"
-            className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider text-washi-200 hover:text-white hover:bg-white/10 transition-all"
-          >
-            Book 02
-          </a>
-
-          <a
-            href="./reader/index.html"
-            className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider text-washi-200 hover:text-white hover:bg-white/10 transition-all"
-          >
-            Book 01
-          </a>
-
-          <button
-            onClick={scrollToAbout}
-            className="px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider text-radha-gold hover:text-white hover:bg-radha-gold/10 transition-all"
-          >
-            Trilogy Catalog
-          </button>
+        {/* Desktop Category Nav Links */}
+        <div className="hidden md:flex items-center gap-1.5">
+          {CATEGORIES.map((cat) => (
+            <a
+              key={cat.slug}
+              href={`#/${cat.slug}`}
+              className={categoryLinkClasses(cat.slug)}
+            >
+              {cat.slug === 'comics' ? (
+                <span className="flex items-center gap-1.5">
+                  <AnimatedSparkles className="w-3 h-3 text-radha-gold" />
+                  {cat.name}
+                </span>
+              ) : (
+                cat.name
+              )}
+            </a>
+          ))}
         </div>
 
         {/* Right Action: GitHub & Mobile Toggle */}
@@ -114,31 +108,36 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-cosmic-950/98 border-b border-radha-gold/30 px-6 py-4 flex flex-col gap-3 backdrop-blur-xl animate-fadeIn">
-          <a
-            href="./reader-book03/index.html"
-            className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-mono uppercase tracking-wider text-white bg-red-600/90 font-bold"
-          >
-            <span>Book 03: The Broken Kalpa</span>
-            <span className="text-[10px] bg-black/40 px-2 py-0.5 rounded text-radha-gold">FINALE</span>
-          </a>
-          <a
-            href="./reader-book02/index.html"
-            className="px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider text-washi-200 hover:bg-white/10"
-          >
-            Book 02: Wrath of the Kala Chakra
-          </a>
-          <a
-            href="./reader/index.html"
-            className="px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider text-washi-200 hover:bg-white/10"
-          >
-            Book 01: Shattered Mandala
-          </a>
           <button
-            onClick={scrollToAbout}
-            className="text-left px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider text-radha-gold hover:bg-radha-gold/10"
+            onClick={goHub}
+            className="text-left px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider text-washi-100 hover:bg-white/10"
           >
-            View Trilogy Catalog &darr;
+            Yugala Studio — Home
           </button>
+          {CATEGORIES.map((cat) => (
+            <a
+              key={cat.slug}
+              href={`#/${cat.slug}`}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider transition-colors ${
+                route === cat.slug
+                  ? 'text-radha-gold bg-radha-gold/10'
+                  : 'text-washi-200 hover:bg-white/10'
+              }`}
+            >
+              <span>{cat.name}</span>
+              {cat.status === 'soon' && (
+                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded text-washi-300">
+                  Soon
+                </span>
+              )}
+              {cat.status === 'live' && (
+                <span className="text-[10px] bg-red-600/90 px-2 py-0.5 rounded text-white">
+                  3 books
+                </span>
+              )}
+            </a>
+          ))}
         </div>
       )}
     </nav>

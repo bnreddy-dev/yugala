@@ -1,12 +1,28 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import ThreeBackground from './components/ThreeBackground'
 import Navbar from './components/Navbar'
-import HeroSection from './components/HeroSection'
-import AboutSection from './components/AboutSection'
+import HubPage from './components/HubPage'
+import ComicsPage from './components/ComicsPage'
+import CategoryPage from './components/CategoryPage'
 import Footer from './components/Footer'
+import { CATEGORIES } from './data/categories'
+
+// Hash routing (no extra dependency, works on GitHub Pages with base './'):
+//   #/            -> studio hub
+//   #/comics      -> Comics category (the current comics experience, unchanged)
+//   #/books, #/journals, #/pre-learning, #/colouring -> "Coming soon" shells
+// Unknown hashes fall back to the hub.
+function getRoute() {
+  const hash = window.location.hash.replace(/^#/, '')
+  const slug = hash.replace(/^\//, '').split('/')[0]
+  if (!slug) return 'hub'
+  if (CATEGORIES.some((c) => c.slug === slug)) return slug
+  return 'hub'
+}
 
 export default function App() {
   const scrollProgress = useRef(0)
+  const [route, setRoute] = useState(getRoute)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,12 +37,16 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToAbout = () => {
-    const el = document.getElementById('about')
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(getRoute())
+      window.scrollTo({ top: 0 })
     }
-  }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const category = CATEGORIES.find((c) => c.slug === route)
 
   return (
     <div className="relative min-h-screen selection:bg-vermilion selection:text-white bg-charcoal-900/80 text-washi-100">
@@ -34,12 +54,15 @@ export default function App() {
       <ThreeBackground scrollProgress={scrollProgress} />
 
       {/* Navigation */}
-      <Navbar />
+      <Navbar route={route} />
 
       {/* Main Content */}
       <main className="relative z-10 flex flex-col">
-        <HeroSection onExplore={scrollToAbout} />
-        <AboutSection />
+        {route === 'hub' && <HubPage />}
+        {route === 'comics' && <ComicsPage />}
+        {category && category.status === 'soon' && (
+          <CategoryPage category={category} />
+        )}
       </main>
 
       {/* Footer */}

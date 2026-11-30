@@ -1,9 +1,22 @@
 import React from 'react'
 import { AnimatedGithub, AnimatedSparkles } from './icons/AnimatedIcons'
+import { CATEGORIES } from '../data/categories'
 
 export default function Footer() {
   return (
     <footer className="border-t border-cosmic-800 bg-cosmic-950/95 py-12 px-6 z-10 relative">
+      {/* Category links */}
+      <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-8 text-xs font-mono uppercase tracking-widest">
+        {CATEGORIES.map((cat) => (
+          <a
+            key={cat.slug}
+            href={`#/${cat.slug}`}
+            className="text-washi-300/70 hover:text-radha-gold transition-colors"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </div>
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-washi-300/70">
         {/* Brand */}
         <div className="flex items-center gap-3">
@@ -16,7 +29,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="font-cinzel font-bold text-washi-200 tracking-wider">YUGALA STUDIO</p>
-            <p className="text-[10px] text-washi-300/50">Original Comic Arts & Mythic Lore</p>
+            <p className="text-[10px] text-washi-300/50">Stories, Comics &amp; Books</p>
           </div>
         </div>
 
