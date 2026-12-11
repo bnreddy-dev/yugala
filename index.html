@@ -6,6 +6,15 @@
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/jpeg" href="./assets/yugala_logo.jpg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <!-- Installable web app (PWA) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#02040a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Yugala" />
     <!-- Preload the front cover: it paints the hero 3D tile and the catalog card -->
     <link rel="preload" as="image" href="./reader-book03/pages/00_cover.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,14 +26,19 @@
     <meta property="og:url" content="https://bnreddy-dev.github.io/yugala/" />
     <meta property="og:title" content="YUGALA STUDIO — Stories, Comics & Books" />
     <meta property="og:description" content="Yugala Studio — read The Kalpa Saga Trilogy free, and explore books, journals, pre-learning and colouring coming next." />
-    <meta property="og:image" content="https://bnreddy-dev.github.io/yugala/reader-book03/pages/00_cover.jpg" />
+    <meta property="og:image" content="https://bnreddy-dev.github.io/yugala/yugala-og-banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:site_name" content="Yugala Studio" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://bnreddy-dev.github.io/yugala/" />
     <meta name="twitter:title" content="YUGALA STUDIO — Stories, Comics & Books" />
     <meta name="twitter:description" content="Yugala Studio — read The Kalpa Saga Trilogy free, and explore books, journals, pre-learning and colouring coming next." />
-    <meta name="twitter:image" content="https://bnreddy-dev.github.io/yugala/reader-book03/pages/00_cover.jpg" />
+    <meta name="twitter:image" content="https://bnreddy-dev.github.io/yugala/yugala-og-banner.jpg" />
+    <meta name="twitter:image:alt" content="Yugala Studio — Stories, Comics & Books" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,5 +48,13 @@
   <body class="bg-cosmic-950 text-washi-100 selection:bg-radha-rose selection:text-white overflow-x-hidden antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Register the service worker so the site is installable and works offline.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js');
+        });
+      }
+    </script>
   </body>
 </html>
