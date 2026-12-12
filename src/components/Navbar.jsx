@@ -52,7 +52,7 @@ export default function Navbar({ route = 'hub' }) {
             <span className="font-cinzel text-lg sm:text-xl font-bold tracking-widest text-washi-100 flex items-center gap-2 group-hover:text-radha-gold transition-colors">
               YUGALA <span className="text-[10px] text-radha-gold font-mono tracking-widest uppercase font-semibold px-1.5 py-0.5 border border-radha-gold/40 rounded bg-cosmic-900/60">STUDIO</span>
             </span>
-            <span className="text-[10px] text-washi-400 font-mono tracking-wider hidden sm:inline">Stories, Comics &amp; Books</span>
+            <span className="text-[10px] text-washi-400 font-mono tracking-wider hidden sm:inline">Stories • Learning • Creativity</span>
           </div>
         </div>
 

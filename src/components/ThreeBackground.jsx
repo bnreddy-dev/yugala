@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from 'react'
+import React, { useEffect, useRef, useMemo } from 'react'
 import { Canvas, useFrame, useThree, useLoader } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
@@ -127,6 +127,326 @@ function FloatingBookCover({ position, rotation, imageUrl, accentColor = '#ffd16
   )
 }
 
+// The studio hub must represent every Yugala category, not only the live
+// comics catalogue. These generated tiles are category identities, not
+// fake product covers: each one carries its own colour, motif and label.
+const CATEGORY_TILES = [
+  {
+    slug: 'comics',
+    label: 'COMICS',
+    sublabel: 'Graphic stories',
+    colors: ['#1b0b38', '#4c1d95'],
+    accent: '#ffd166',
+    text: '#fff7d6',
+    motif: 'panels',
+    position: [-4.9, 1.55, -2.6],
+    rotation: [0, 0.48, 0.04],
+    scale: 0.8,
+  },
+  {
+    slug: 'books',
+    label: 'BOOKS',
+    sublabel: 'Novels & stories',
+    colors: ['#f7f1e3', '#e7d3ab'],
+    accent: '#8a6a2f',
+    text: '#4a3220',
+    motif: 'book',
+    position: [4.9, 1.4, -3.4],
+    rotation: [0, -0.48, -0.03],
+    scale: 0.8,
+  },
+  {
+    slug: 'journals',
+    label: 'JOURNALS',
+    sublabel: 'Write & reflect',
+    colors: ['#ffffff', '#d4d4d8'],
+    accent: '#52525b',
+    text: '#27272a',
+    motif: 'journal',
+    position: [-5.35, -1.85, -6.8],
+    rotation: [0.03, 0.55, -0.04],
+    scale: 0.76,
+  },
+  {
+    slug: 'pre-learning',
+    label: 'PRE-LEARNING',
+    sublabel: 'Play & learn',
+    colors: ['#fcd34d', '#f59e0b'],
+    accent: '#1e3a8a',
+    text: '#172554',
+    motif: 'shapes',
+    position: [5.35, -1.8, -7.4],
+    rotation: [-0.02, -0.55, 0.04],
+    scale: 0.76,
+  },
+  {
+    slug: 'colouring',
+    label: 'COLOURING',
+    sublabel: 'Colour & create',
+    colors: ['#fbcfe8', '#bae6fd'],
+    accent: '#7e22ce',
+    text: '#581c87',
+    motif: 'palette',
+    position: [0, -3.05, -9.5],
+    rotation: [0.08, 0, 0],
+    scale: 0.68,
+  },
+]
+
+function roundedRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath()
+  ctx.moveTo(x + radius, y)
+  ctx.lineTo(x + width - radius, y)
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius)
+  ctx.lineTo(x + width, y + height - radius)
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height)
+  ctx.lineTo(x + radius, y + height)
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius)
+  ctx.lineTo(x, y + radius)
+  ctx.quadraticCurveTo(x, y, x + radius, y)
+  ctx.closePath()
+}
+
+function drawCategoryMotif(ctx, tile) {
+  ctx.save()
+  ctx.strokeStyle = tile.accent
+  ctx.fillStyle = tile.accent
+  ctx.lineWidth = 10
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+
+  if (tile.motif === 'panels') {
+    const panels = [
+      [118, 190, 126, 112],
+      [268, 190, 126, 112],
+      [118, 326, 126, 112],
+      [268, 326, 126, 112],
+    ]
+    panels.forEach(([x, y, width, height], index) => {
+      roundedRect(ctx, x, y, width, height, 14)
+      ctx.globalAlpha = index === 0 ? 0.95 : 0.72
+      ctx.stroke()
+    })
+    ctx.globalAlpha = 1
+    ctx.beginPath()
+    ctx.arc(181, 246, 34, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.moveTo(292, 414)
+    ctx.lineTo(331, 350)
+    ctx.lineTo(370, 414)
+    ctx.closePath()
+    ctx.stroke()
+  }
+
+  if (tile.motif === 'book') {
+    ctx.beginPath()
+    ctx.moveTo(256, 238)
+    ctx.bezierCurveTo(205, 205, 155, 198, 112, 216)
+    ctx.lineTo(112, 414)
+    ctx.bezierCurveTo(155, 396, 205, 403, 256, 436)
+    ctx.bezierCurveTo(307, 403, 357, 396, 400, 414)
+    ctx.lineTo(400, 216)
+    ctx.bezierCurveTo(357, 198, 307, 205, 256, 238)
+    ctx.closePath()
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(256, 238)
+    ctx.lineTo(256, 436)
+    ctx.stroke()
+    ctx.globalAlpha = 0.55
+    ;[270, 306, 342].forEach((y) => {
+      ctx.beginPath()
+      ctx.moveTo(142, y)
+      ctx.quadraticCurveTo(190, y - 14, 228, y + 8)
+      ctx.moveTo(284, y + 8)
+      ctx.quadraticCurveTo(322, y - 14, 370, y)
+      ctx.stroke()
+    })
+  }
+
+  if (tile.motif === 'journal') {
+    roundedRect(ctx, 132, 178, 248, 286, 18)
+    ctx.stroke()
+    ctx.globalAlpha = 0.5
+    ;[248, 296, 344, 392].forEach((y) => {
+      ctx.beginPath()
+      ctx.moveTo(184, y)
+      ctx.lineTo(330, y)
+      ctx.stroke()
+    })
+    ctx.globalAlpha = 1
+    ;[218, 266, 314, 362, 410].forEach((y) => {
+      ctx.beginPath()
+      ctx.arc(132, y, 9, 0, Math.PI * 2)
+      ctx.fill()
+    })
+    ctx.beginPath()
+    ctx.moveTo(318, 442)
+    ctx.lineTo(414, 346)
+    ctx.lineTo(442, 374)
+    ctx.lineTo(346, 470)
+    ctx.closePath()
+    ctx.fill()
+  }
+
+  if (tile.motif === 'shapes') {
+    ctx.beginPath()
+    ctx.arc(176, 268, 58, 0, Math.PI * 2)
+    ctx.fillStyle = '#2563eb'
+    ctx.fill()
+    ctx.beginPath()
+    ctx.moveTo(338, 202)
+    ctx.lineTo(414, 334)
+    ctx.lineTo(262, 334)
+    ctx.closePath()
+    ctx.fillStyle = '#dc2626'
+    ctx.fill()
+    roundedRect(ctx, 128, 370, 104, 104, 16)
+    ctx.fillStyle = '#16a34a'
+    ctx.fill()
+    ctx.beginPath()
+    for (let i = 0; i < 10; i += 1) {
+      const angle = -Math.PI / 2 + (i * Math.PI) / 5
+      const radius = i % 2 === 0 ? 62 : 28
+      const x = 338 + Math.cos(angle) * radius
+      const y = 422 + Math.sin(angle) * radius
+      if (i === 0) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+    }
+    ctx.closePath()
+    ctx.fillStyle = '#7e22ce'
+    ctx.fill()
+  }
+
+  if (tile.motif === 'palette') {
+    const paints = [
+      ['#ef4444', 174, 250],
+      ['#f59e0b', 256, 216],
+      ['#22c55e', 338, 250],
+      ['#3b82f6', 368, 342],
+      ['#a855f7', 300, 414],
+      ['#ec4899', 202, 414],
+      ['#06b6d4', 144, 342],
+    ]
+    paints.forEach(([color, x, y]) => {
+      ctx.beginPath()
+      ctx.arc(x, y, 43, 0, Math.PI * 2)
+      ctx.fillStyle = color
+      ctx.fill()
+      ctx.beginPath()
+      ctx.arc(x - 13, y - 14, 11, 0, Math.PI * 2)
+      ctx.fillStyle = 'rgba(255,255,255,0.55)'
+      ctx.fill()
+    })
+    ctx.beginPath()
+    ctx.arc(256, 326, 34, 0, Math.PI * 2)
+    ctx.fillStyle = '#ffffff'
+    ctx.fill()
+    ctx.strokeStyle = tile.accent
+    ctx.stroke()
+  }
+
+  ctx.restore()
+}
+
+function createCategoryTexture(tile) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 720
+  const ctx = canvas.getContext('2d')
+  const gradient = ctx.createLinearGradient(0, 0, 512, 720)
+  gradient.addColorStop(0, tile.colors[0])
+  gradient.addColorStop(1, tile.colors[1])
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, 512, 720)
+
+  ctx.globalAlpha = 0.16
+  ctx.strokeStyle = tile.accent
+  ctx.lineWidth = 2
+  for (let x = -720; x < 512; x += 54) {
+    ctx.beginPath()
+    ctx.moveTo(x, 720)
+    ctx.lineTo(x + 720, 0)
+    ctx.stroke()
+  }
+  ctx.globalAlpha = 1
+
+  roundedRect(ctx, 28, 28, 456, 664, 28)
+  ctx.strokeStyle = tile.accent
+  ctx.lineWidth = 5
+  ctx.stroke()
+
+  ctx.fillStyle = tile.text
+  ctx.textAlign = 'center'
+  ctx.font = '700 25px Inter, Arial, sans-serif'
+  ctx.fillText('Y U G A L A   S T U D I O', 256, 88)
+
+  drawCategoryMotif(ctx, tile)
+
+  ctx.fillStyle = tile.text
+  ctx.font = tile.label.length > 10 ? '900 43px Cinzel, Georgia, serif' : '900 54px Cinzel, Georgia, serif'
+  ctx.fillText(tile.label, 256, 586)
+  ctx.globalAlpha = 0.78
+  ctx.font = '500 27px Inter, Arial, sans-serif'
+  ctx.fillText(tile.sublabel, 256, 632)
+  ctx.globalAlpha = 1
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  return texture
+}
+
+function FloatingCategoryTile({ tile, position, rotation, scale = 1 }) {
+  const texture = useMemo(() => createCategoryTexture(tile), [tile])
+
+  useEffect(() => () => texture.dispose(), [texture])
+
+  return (
+    <Float speed={1.35} rotationIntensity={0.16} floatIntensity={0.34}>
+      <group position={position} rotation={rotation} scale={scale}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[2.75, 3.88, 0.1]} />
+          <meshStandardMaterial color="#05091a" roughness={0.6} metalness={0.2} />
+        </mesh>
+        <mesh position={[0, 0, 0.06]}>
+          <planeGeometry args={[2.58, 3.7]} />
+          <meshBasicMaterial map={texture} transparent opacity={0.92} />
+        </mesh>
+        <pointLight color={tile.accent} distance={3.2} intensity={0.55} position={[0, 0, 0.65]} />
+      </group>
+    </Float>
+  )
+}
+
+function HubCategoryTiles() {
+  const { size } = useThree()
+  const aspect = size.width / Math.max(size.height, 1)
+  const spread = aspect < 0.75 ? 0.38 : aspect < 1.15 ? 0.72 : 1
+  const tileScale = aspect < 0.75 ? 0.66 : aspect < 1.15 ? 0.86 : 1
+
+  return (
+    <>
+      {CATEGORY_TILES.map((tile) => (
+        <FloatingCategoryTile
+          key={tile.slug}
+          tile={tile}
+          position={[
+            tile.position[0] * spread,
+            tile.slug === 'colouring' && aspect < 0.75
+              ? -2.35
+              : tile.position[1],
+            tile.position[2],
+          ]}
+          rotation={tile.rotation}
+          scale={tile.scale * tileScale}
+        />
+      ))}
+    </>
+  )
+}
+
 function CameraSplineRig({ scrollProgress }) {
   const { camera } = useThree()
 
@@ -163,14 +483,16 @@ function CameraSplineRig({ scrollProgress }) {
   return null
 }
 
-export default function ThreeBackground({ scrollProgress }) {
-  // Trilogy 3D Floating Book Covers in order 3, 2, 1:
-  // Tile 1: Book 03: The Broken Kalpa (Latest Grand Finale - In Front, Z = 2)
-  // Tile 2: Book 02: Wrath of the Kala Chakra (Middle, Z = -5)
-  // Tile 3: Book 01: Shattered Mandala (Origins - Furthest Back, Z = -11)
+export default function ThreeBackground({ scrollProgress, route = 'hub' }) {
+  // Route-aware background tiles:
+  // - Hub: all five studio categories, so the studio does not look
+  //   comics-only.
+  // - Comics: the Kalpa Saga trilogy covers, in order 3, 2, 1.
+  // - Other categories: only that category's identity tile.
   const TILE_1_LATEST = "./reader-book03/pages/00_cover.jpg"
   const TILE_2_PREVIOUS = "./reader-book02/pages/00_cover.jpg"
   const TILE_3_OLDER = "./reader/pages/00_cover.jpg"
+  const activeCategoryTile = CATEGORY_TILES.find((tile) => tile.slug === route)
 
   return (
     <div className="fixed inset-0 w-full h-full pointer-events-none -z-10 bg-cosmic-950 overflow-hidden">
@@ -181,13 +503,28 @@ export default function ThreeBackground({ scrollProgress }) {
 
           <DeepGalaxy count={3800} />
 
-          {/* 3 Floating Book Covers in reverse chronological 3, 2, 1 order */}
-          {/* Tile 1: Book 03 (Front, Z=2) */}
-          <FloatingBookCover position={[-2.8, 0.6, 2]} rotation={[0, 0.4, 0.03]} accentColor="#ffd166" imageUrl={TILE_1_LATEST} />
-          {/* Tile 2: Book 02 (Middle, Z=-5) */}
-          <FloatingBookCover position={[3.2, -0.6, -5]} rotation={[0, -0.45, -0.04]} accentColor="#00f0ff" imageUrl={TILE_2_PREVIOUS} />
-          {/* Tile 3: Book 01 (Back, Z=-11) */}
-          <FloatingBookCover position={[-2.4, 0.8, -11]} rotation={[0.04, 0.35, 0.02]} accentColor="#e76f51" imageUrl={TILE_3_OLDER} />
+          {route === 'hub' && <HubCategoryTiles />}
+
+          {route === 'comics' && (
+            <>
+              {/* 3 Floating Book Covers in reverse chronological 3, 2, 1 order */}
+              {/* Tile 1: Book 03 (Front, Z=2) */}
+              <FloatingBookCover position={[-2.8, 0.6, 2]} rotation={[0, 0.4, 0.03]} accentColor="#ffd166" imageUrl={TILE_1_LATEST} />
+              {/* Tile 2: Book 02 (Middle, Z=-5) */}
+              <FloatingBookCover position={[3.2, -0.6, -5]} rotation={[0, -0.45, -0.04]} accentColor="#00f0ff" imageUrl={TILE_2_PREVIOUS} />
+              {/* Tile 3: Book 01 (Back, Z=-11) */}
+              <FloatingBookCover position={[-2.4, 0.8, -11]} rotation={[0.04, 0.35, 0.02]} accentColor="#e76f51" imageUrl={TILE_3_OLDER} />
+            </>
+          )}
+
+          {route !== 'hub' && route !== 'comics' && activeCategoryTile && (
+            <FloatingCategoryTile
+              tile={activeCategoryTile}
+              position={[4.1, 0.35, -5.5]}
+              rotation={[0, -0.5, -0.03]}
+              scale={0.9}
+            />
+          )}
 
           <RealSudarshanaChakra position={[0, 0, -16]} scale={1.9} />
           <CameraSplineRig scrollProgress={scrollProgress} />

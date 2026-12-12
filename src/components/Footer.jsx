@@ -29,7 +29,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="font-cinzel font-bold text-washi-200 tracking-wider">YUGALA STUDIO</p>
-            <p className="text-[10px] text-washi-300/50">Stories, Comics &amp; Books</p>
+            <p className="text-[10px] text-washi-300/50">Stories • Learning • Creativity</p>
           </div>
         </div>
 

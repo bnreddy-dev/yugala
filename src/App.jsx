@@ -51,7 +51,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen selection:bg-vermilion selection:text-white bg-charcoal-900/80 text-washi-100">
       {/* 3D Three.js Camera Spline Background */}
-      <ThreeBackground scrollProgress={scrollProgress} />
+      <ThreeBackground scrollProgress={scrollProgress} route={route} />
 
       {/* Navigation */}
       <Navbar route={route} />

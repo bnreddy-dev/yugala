@@ -82,7 +82,7 @@ export const CATEGORIES = [
   {
     slug: 'colouring',
     name: 'Colouring',
-    tagline: 'Printable coloring pages & art activities',
+    tagline: 'Printable colouring pages & art activities',
     blurb: 'Colouring pages & art activities.',
     icon: Palette,
     status: 'soon',
