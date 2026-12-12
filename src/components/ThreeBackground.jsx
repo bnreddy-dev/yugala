@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree, useLoader } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
-function DeepGalaxy({ count = 3000 }) {
+function DeepGalaxy({ count = 1800 }) {
   const pointsRef = useRef()
 
   const starTexture = useMemo(() => {
@@ -411,7 +411,7 @@ function createCategoryTexture(tile) {
 // Animated tile art: generated illustration brought to life as a short
 // looping video texture. The still image paints first; the video swaps in
 // when it can play. Reduced-motion visitors keep the still.
-function useTileTexture(tile) {
+function useTileTexture(tile, delay = 0) {
   const [texture, setTexture] = React.useState(null)
 
   useEffect(() => {
@@ -431,8 +431,14 @@ function useTileTexture(tile) {
       return tex
     }
 
-    const imageTexture = applyCrop(new THREE.TextureLoader().load(tile.image))
-    setTexture(imageTexture)
+    // Load tile art one by one so the page paints fast on cold boot;
+    // each tile fades in as its image arrives.
+    let imageTexture = null
+    const loadTimer = setTimeout(() => {
+      if (disposed) return
+      imageTexture = applyCrop(new THREE.TextureLoader().load(tile.image))
+      setTexture(imageTexture)
+    }, delay)
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     // Only load the animated version once it actually exists on the site;
@@ -465,21 +471,22 @@ function useTileTexture(tile) {
 
     return () => {
       disposed = true
+      clearTimeout(loadTimer)
       if (video) {
         video.pause()
         video.removeAttribute('src')
         video.load()
       }
       if (videoTexture) videoTexture.dispose()
-      imageTexture.dispose()
+      if (imageTexture) imageTexture.dispose()
     }
-  }, [tile])
+  }, [tile, delay])
 
   return texture
 }
 
-function FloatingCategoryTile({ tile, position, rotation, scale = 1 }) {
-  const texture = useTileTexture(tile)
+function FloatingCategoryTile({ tile, position, rotation, scale = 1, loadDelay = 0 }) {
+  const texture = useTileTexture(tile, loadDelay)
 
   return (
     <Float speed={1.35} rotationIntensity={0.16} floatIntensity={0.34}>
@@ -488,10 +495,12 @@ function FloatingCategoryTile({ tile, position, rotation, scale = 1 }) {
           <boxGeometry args={[2.75, 3.88, 0.1]} />
           <meshStandardMaterial color="#05091a" roughness={0.6} metalness={0.2} />
         </mesh>
-        <mesh position={[0, 0, 0.06]}>
-          <planeGeometry args={[2.58, 3.7]} />
-          <meshBasicMaterial map={texture} transparent opacity={0.92} />
-        </mesh>
+        {texture && (
+          <mesh position={[0, 0, 0.06]}>
+            <planeGeometry args={[2.58, 3.7]} />
+            <meshBasicMaterial map={texture} transparent opacity={0.92} />
+          </mesh>
+        )}
         <pointLight color={tile.accent} distance={3.2} intensity={0.55} position={[0, 0, 0.65]} />
       </group>
     </Float>
@@ -506,7 +515,7 @@ function HubCategoryTiles() {
 
   return (
     <>
-      {CATEGORY_TILES.map((tile) => (
+      {CATEGORY_TILES.map((tile, i) => (
         <FloatingCategoryTile
           key={tile.slug}
           tile={tile}
@@ -519,6 +528,7 @@ function HubCategoryTiles() {
           ]}
           rotation={tile.rotation}
           scale={tile.scale * tileScale}
+          loadDelay={i * 350}
         />
       ))}
     </>
@@ -575,7 +585,7 @@ export default function ThreeBackground({ scrollProgress, route = 'hub' }) {
   return (
     <div className="fixed inset-0 w-full h-full pointer-events-none -z-10 bg-cosmic-950 overflow-hidden">
       <React.Suspense fallback={null}>
-        <Canvas camera={{ position: [0, 0, 9], fov: 55 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+        <Canvas camera={{ position: [0, 0, 9], fov: 55 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
           <color attach="background" args={['#02040a']} />
           <ambientLight intensity={0.35} />
 

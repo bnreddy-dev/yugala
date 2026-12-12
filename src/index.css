@@ -55,7 +55,8 @@ body {
 
 /* Category card illustration motion */
 .art-float, .art-bob, .art-bounce, .art-sway, .art-spin-slow,
-.art-pulse-soft, .art-rise, .art-draw, .art-draw-loop {
+.art-pulse-soft, .art-rise, .art-draw, .art-draw-loop,
+.art-page-flip, .art-cover-open {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -79,5 +80,22 @@ body {
 .art-draw-loop { stroke-dasharray: 640; animation: artDrawLoop 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .art-float, .art-bob, .art-bounce, .art-sway, .art-spin-slow,
-  .art-pulse-soft, .art-rise, .art-draw, .art-draw-loop { animation: none; }
+  .art-pulse-soft, .art-rise, .art-draw, .art-draw-loop,
+.art-page-flip, .art-cover-open { animation: none; }
+}
+
+@keyframes artPageFlip {
+  0%, 18% { transform: rotate(0deg) skewY(0deg); opacity: 0; }
+  30% { opacity: 0.95; }
+  55% { transform: rotate(-16deg) skewY(-7deg); opacity: 0.9; }
+  82%, 100% { transform: rotate(-34deg) skewY(-13deg); opacity: 0; }
+}
+@keyframes artCoverOpen {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.84); }
+}
+.art-page-flip { transform-origin: left center; animation: artPageFlip 3.3s ease-in-out infinite; }
+.art-cover-open { transform-origin: left center; animation: artCoverOpen 6.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .art-page-flip, .art-cover-open { animation: none; }
 }

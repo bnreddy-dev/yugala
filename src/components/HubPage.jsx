@@ -90,6 +90,41 @@ export default function HubPage() {
           colouring titles are coming soon.
         </p>
       </section>
+
+      {/* Free EPUB reader */}
+      <section className="relative px-6 sm:px-12 pb-20">
+        <div className="max-w-5xl mx-auto rounded-2xl border border-radha-gold/30 bg-cosmic-900/70 backdrop-blur px-6 py-10 sm:px-12 text-center shadow-[0_0_40px_rgba(255,209,102,0.08)]">
+          <span className="inline-block px-3 py-1 rounded-full border border-radha-gold/40 text-radha-gold font-mono text-[10px] uppercase tracking-[0.25em] mb-5">
+            Free Reader
+          </span>
+          <h2 className="font-cinzel text-3xl sm:text-4xl font-black tracking-wide text-washi-100 mb-4">
+            Read in <span className="text-radha-gold">your language</span>
+          </h2>
+          <p className="text-washi-200 font-light leading-relaxed max-w-2xl mx-auto mb-6">
+            Our free EPUB reader opens books in Telugu, Hindi, English and
+            more — with read-aloud, highlights and notes, and your library
+            stays on your device, even offline. English digital PDFs work
+            too; scanned copies have no text to read, so they are not
+            supported.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-8 font-mono text-[10px] uppercase tracking-wider text-washi-200/85">
+            <span className="px-2.5 py-1 rounded-full border border-washi-200/25">EPUB · many languages</span>
+            <span className="px-2.5 py-1 rounded-full border border-washi-200/25">PDF · English digital</span>
+            <span className="px-2.5 py-1 rounded-full border border-washi-200/25">Read-aloud</span>
+            <span className="px-2.5 py-1 rounded-full border border-washi-200/25">Works offline</span>
+            <span className="px-2.5 py-1 rounded-full border border-washi-200/25">100% free</span>
+          </div>
+          <a
+            href="https://bnreddy-dev.github.io/offline-epub-reader/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded bg-white hover:bg-gray-200 text-black font-bold uppercase tracking-widest text-sm shadow-[0_0_20px_rgba(255,255,255,0.35)] transition-all duration-300"
+          >
+            Open the free reader
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
     </>
   )
 }

@@ -61,45 +61,80 @@ function BooksArt() {
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="booksBg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f7f1e3" />
-          <stop offset="1" stopColor="#e7d3ab" />
+          <stop offset="0" stopColor="#0d2b2e" />
+          <stop offset="1" stopColor="#071a1c" />
+        </linearGradient>
+        <linearGradient id="coverGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8a1c2e" />
+          <stop offset="0.12" stopColor="#6d1420" />
+          <stop offset="1" stopColor="#57101b" />
         </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#booksBg)" />
-      {/* rising story magic */}
-      <g fill="#8a6a2f">
-        <path className="art-rise" d="M150 150 l4 10 10 1 -8 7 2 10 -8 -6 -8 6 2 -10 -8 -7 10 -1 Z" />
-        <path className="art-rise" style={{ animationDelay: '-1.6s' }} d="M248 140 l5 12 12 1 -9 8 3 12 -11 -7 -10 7 3 -12 -9 -8 12 -1 Z" fill="#b8860b" />
-        <circle className="art-rise" style={{ animationDelay: '-0.8s' }} cx="200" cy="128" r="6" fill="#d4a017" />
-        <circle className="art-rise" style={{ animationDelay: '-2.6s' }} cx="118" cy="168" r="4.5" />
-        <circle className="art-rise" style={{ animationDelay: '-3.4s' }} cx="288" cy="164" r="4.5" fill="#d4a017" />
+      <rect x="14" y="14" width="372" height="272" fill="none" stroke="#d4a017" strokeWidth="2" opacity="0.35" />
+      {/* gold dust rising from the pages */}
+      <g fill="#ffd166">
+        <circle className="art-rise" cx="168" cy="120" r="4" />
+        <circle className="art-rise" style={{ animationDelay: '-1.4s' }} cx="226" cy="104" r="5" />
+        <path className="art-rise" style={{ animationDelay: '-2.4s' }} d="M262 132 l3.5 9 9 1 -7 6 2 9 -7.5 -5 -7.5 5 2 -9 -7 -6 9 -1 Z" />
+        <circle className="art-rise" style={{ animationDelay: '-3.2s' }} cx="138" cy="152" r="3.5" />
+        <circle className="art-rise" style={{ animationDelay: '-0.7s' }} cx="292" cy="168" r="3.5" />
       </g>
-      {/* moon */}
-      <g className="art-float">
-        <path d="M322 44 a30 30 0 1 0 22 52 a24 24 0 1 1 -22 -52 Z" fill="#d4a017" />
+      {/* book stack the hero book rests on */}
+      <g>
+        <rect x="104" y="252" width="192" height="26" rx="5" fill="#14424a" stroke="#d4a017" strokeWidth="2.5" />
+        <rect x="104" y="252" width="20" height="26" fill="#0d2b2e" />
+        <rect x="118" y="228" width="164" height="24" rx="5" fill="#7c4a12" stroke="#d4a017" strokeWidth="2.5" />
+        <rect x="118" y="228" width="18" height="24" fill="#5d370d" />
+        <g stroke="#f7f1e3" strokeWidth="3" opacity="0.75">
+          <line x1="150" y1="240" x2="262" y2="240" />
+          <line x1="140" y1="265" x2="276" y2="265" />
+        </g>
       </g>
-      {/* castle silhouette on the horizon of the book */}
-      <g fill="#4a3220" opacity="0.85">
-        <rect x="176" y="118" width="48" height="42" />
-        <rect x="168" y="102" width="14" height="58" />
-        <rect x="218" y="102" width="14" height="58" />
-        <path d="M168 102 l7 -14 7 14 Z M218 102 l7 -14 7 14 Z M192 118 l8 -16 8 16 Z" />
-        <rect x="194" y="136" width="12" height="24" rx="6" fill="#f7f1e3" />
-      </g>
-      {/* open book */}
+      {/* hero hardcover */}
       <g className="art-bob" style={{ animationDelay: '-1s' }}>
-        <path d="M200 196 C160 168 108 160 66 176 L66 262 C108 246 160 254 200 282 C240 254 292 246 334 262 L334 176 C292 160 240 168 200 196 Z" fill="#fffdf6" stroke="#8a6a2f" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M200 196 L200 282" stroke="#8a6a2f" strokeWidth="4" />
-        <g stroke="#c9b083" strokeWidth="5" strokeLinecap="round">
-          <path d="M88 196 C118 186 152 190 180 204" fill="none" />
-          <path d="M88 220 C118 210 152 214 180 228" fill="none" />
-          <path d="M88 244 C118 234 152 238 180 252" fill="none" />
-          <path d="M220 204 C248 190 282 186 312 196" fill="none" />
-          <path d="M220 228 C248 214 282 210 312 220" fill="none" />
-          <path d="M220 252 C248 238 282 234 312 244" fill="none" />
+        {/* page block */}
+        <rect x="152" y="52" width="116" height="182" rx="4" fill="#f7f1e3" />
+        <g stroke="#d8c49a" strokeWidth="3">
+          <line x1="262" y1="60" x2="262" y2="226" />
+          <line x1="256" y1="60" x2="256" y2="226" />
+        </g>
+        {/* first page under the cover, with real text lines */}
+        <rect x="152" y="52" width="104" height="182" fill="#fffdf6" />
+        <g stroke="#b09a6d" strokeWidth="4" strokeLinecap="round">
+          <line x1="168" y1="86" x2="240" y2="86" />
+          <line x1="168" y1="106" x2="240" y2="106" />
+          <line x1="168" y1="126" x2="228" y2="126" />
+          <line x1="168" y1="154" x2="240" y2="154" />
+          <line x1="168" y1="174" x2="240" y2="174" />
+          <line x1="168" y1="194" x2="220" y2="194" />
+        </g>
+        {/* flipping pages */}
+        <path className="art-page-flip" d="M152 52 L256 62 L256 224 L152 234 Z" fill="#fdf6e0" opacity="0.95" />
+        <path className="art-page-flip" style={{ animationDelay: '-1.1s' }} d="M152 52 L256 62 L256 224 L152 234 Z" fill="#f7ecd2" opacity="0.9" />
+        <path className="art-page-flip" style={{ animationDelay: '-2.2s' }} d="M152 52 L256 62 L256 224 L152 234 Z" fill="#fdf6e0" opacity="0.85" />
+        {/* front cover, opening from the spine */}
+        <g className="art-cover-open">
+          <rect x="140" y="44" width="122" height="198" rx="6" fill="url(#coverGrad)" stroke="#d4a017" strokeWidth="3" />
+          <rect x="152" y="56" width="98" height="174" fill="none" stroke="#ffd166" strokeWidth="2.5" />
+          <circle cx="201" cy="112" r="27" fill="none" stroke="#ffd166" strokeWidth="3" />
+          <path d="M201 94 l5.5 12 13 1.5 -9.5 9 2.5 13 -11.5 -6.5 -11.5 6.5 2.5 -13 -9.5 -9 13 -1.5 Z" fill="#ffd166" />
+          <g fill="#f7f1e3">
+            <rect x="172" y="158" width="58" height="7" rx="3.5" />
+            <rect x="182" y="174" width="38" height="7" rx="3.5" opacity="0.75" />
+          </g>
+          <rect x="186" y="204" width="30" height="5" rx="2.5" fill="#ffd166" opacity="0.85" />
+        </g>
+        {/* spine with gold bands */}
+        <rect x="132" y="44" width="16" height="198" rx="5" fill="#4a0d16" stroke="#d4a017" strokeWidth="2.5" />
+        <g stroke="#ffd166" strokeWidth="3">
+          <line x1="134" y1="78" x2="146" y2="78" />
+          <line x1="134" y1="96" x2="146" y2="96" />
+          <line x1="134" y1="196" x2="146" y2="196" />
+          <line x1="134" y1="214" x2="146" y2="214" />
         </g>
         {/* bookmark ribbon */}
-        <path className="art-sway" style={{ transformOrigin: '306px 190px' }} d="M298 178 h16 v64 l-8 -10 -8 10 Z" fill="#b91c1c" />
+        <path className="art-sway" style={{ transformOrigin: '238px 232px' }} d="M231 226 h14 v44 l-7 -9 -7 9 Z" fill="#b91c1c" />
       </g>
     </svg>
   )

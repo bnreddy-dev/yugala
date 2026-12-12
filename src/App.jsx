@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react'
-import ThreeBackground from './components/ThreeBackground'
+const ThreeBackground = React.lazy(() => import('./components/ThreeBackground'))
 import Navbar from './components/Navbar'
 import HubPage from './components/HubPage'
 import ComicsPage from './components/ComicsPage'
@@ -51,7 +51,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen selection:bg-vermilion selection:text-white bg-charcoal-900/80 text-washi-100">
       {/* 3D Three.js Camera Spline Background */}
-      <ThreeBackground scrollProgress={scrollProgress} route={route} />
+      <React.Suspense fallback={null}><ThreeBackground scrollProgress={scrollProgress} route={route} /></React.Suspense>
 
       {/* Navigation */}
       <Navbar route={route} />

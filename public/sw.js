@@ -6,7 +6,7 @@
  *    they are large and fetched fresh so storage stays small.
  * Version the cache name on every behaviour change so old caches are dropped.
  */
-const CACHE = 'yugala-v1';
+const CACHE = 'yugala-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
