@@ -56,13 +56,17 @@ export default function App() {
       {/* Navigation */}
       <Navbar route={route} />
 
-      {/* Main Content */}
+      {/* Main Content — smooth fade/slide switch between categories */}
       <main className="relative z-10 flex flex-col">
-        {route === 'hub' && <HubPage />}
-        {route === 'comics' && <ComicsPage />}
-        {category && category.status === 'soon' && (
-          <CategoryPage category={category} />
-        )}
+        {/* Keyed by route: content swaps instantly, new page fades/slides in
+            via CSS (compositor-driven, never blocked on a slow frame). */}
+        <div key={route} className="flex flex-col page-switch-in">
+          {route === 'hub' && <HubPage />}
+          {route === 'comics' && <ComicsPage />}
+          {category && category.status === 'soon' && (
+            <CategoryPage category={category} />
+          )}
+        </div>
       </main>
 
       {/* Footer */}

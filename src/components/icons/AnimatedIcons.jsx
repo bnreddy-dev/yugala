@@ -1,15 +1,25 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
-// 1. Animated GitHub Icon (itshover.com style: bounce, tilt, & arm wiggle on hover)
-export function AnimatedGithub({ className = "w-4 h-4", ...props }) {
+// Hover can be triggered by the icon itself (default) or inherited from a
+// parent motion component (inheritHover) — e.g. a whole nav pill, so the
+// icon animates wherever the cursor is inside the pill, not only on the icon.
+function HoverShell({ inheritHover = false, children }) {
   return (
     <motion.div
       className="inline-flex items-center justify-center cursor-pointer"
-      whileHover="hover"
-      initial="initial"
-      {...props}
+      variants={{ initial: {}, hover: {} }}
+      {...(inheritHover ? {} : { whileHover: 'hover', initial: 'initial' })}
     >
+      {children}
+    </motion.div>
+  )
+}
+
+// 1. Animated GitHub Icon (itshover.com style: bounce, tilt, & arm wiggle on hover)
+export function AnimatedGithub({ className = "w-4 h-4", inheritHover = false, ...props }) {
+  return (
+    <HoverShell inheritHover={inheritHover}>
       <motion.svg
         viewBox="0 0 24 24"
         fill="none"
@@ -39,7 +49,7 @@ export function AnimatedGithub({ className = "w-4 h-4", ...props }) {
           }}
         />
       </motion.svg>
-    </motion.div>
+    </HoverShell>
   )
 }
 
@@ -94,14 +104,9 @@ export function AnimatedArrowDown({ className = "w-4 h-4", ...props }) {
 }
 
 // 3. Animated Sparkles Icon (itshover.com style: multi-star twinkle & rotational burst)
-export function AnimatedSparkles({ className = "w-4 h-4", ...props }) {
+export function AnimatedSparkles({ className = "w-4 h-4", inheritHover = false, ...props }) {
   return (
-    <motion.div
-      className="inline-flex items-center justify-center cursor-pointer"
-      whileHover="hover"
-      initial="initial"
-      {...props}
-    >
+    <HoverShell inheritHover={inheritHover}>
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -147,7 +152,7 @@ export function AnimatedSparkles({ className = "w-4 h-4", ...props }) {
           }}
         />
       </svg>
-    </motion.div>
+    </HoverShell>
   )
 }
 
@@ -206,5 +211,149 @@ export function AnimatedLayers({ className = "w-4 h-4", ...props }) {
         />
       </svg>
     </motion.div>
+  )
+}
+
+// 5. Animated Book Open Icon (Books: pages breathe open on hover)
+export function AnimatedBookOpen({ className = "w-4 h-4", inheritHover = false }) {
+  return (
+    <HoverShell inheritHover={inheritHover}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <motion.path
+          d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"
+          style={{ transformOrigin: 'right center' }}
+          variants={{
+            initial: { scaleX: 1, y: 0 },
+            hover: { scaleX: [1, 0.82, 1], y: [0, -1, 0], transition: { duration: 0.55, ease: 'easeInOut' } },
+          }}
+        />
+        <motion.path
+          d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"
+          style={{ transformOrigin: 'left center' }}
+          variants={{
+            initial: { scaleX: 1, y: 0 },
+            hover: { scaleX: [1, 0.82, 1], y: [0, -1, 0], transition: { duration: 0.55, ease: 'easeInOut', delay: 0.06 } },
+          }}
+        />
+      </svg>
+    </HoverShell>
+  )
+}
+
+// 6. Animated Notebook Pen Icon (Journals: pen writes, lines draw in)
+export function AnimatedNotebookPen({ className = "w-4 h-4", inheritHover = false }) {
+  return (
+    <HoverShell inheritHover={inheritHover}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+        <path d="M2 6h4" />
+        <path d="M2 10h4" />
+        <path d="M2 14h4" />
+        <path d="M2 18h4" />
+        <motion.path
+          d="M8 8h4"
+          variants={{
+            initial: { pathLength: 1, opacity: 0.55 },
+            hover: { pathLength: [0.2, 1], opacity: 1, transition: { duration: 0.4 } },
+          }}
+        />
+        <motion.path
+          d="M8 12h3"
+          variants={{
+            initial: { pathLength: 1, opacity: 0.55 },
+            hover: { pathLength: [0.2, 1], opacity: 1, transition: { duration: 0.4, delay: 0.12 } },
+          }}
+        />
+        <motion.path
+          d="M18.4 2.6a2.17 2.17 0 0 1 3 3L16 11l-4 1 1-4Z"
+          style={{ transformOrigin: 'center' }}
+          variants={{
+            initial: { x: 0, y: 0, rotate: 0 },
+            hover: {
+              x: [0, -1.5, 0.5, 0],
+              y: [0, 1.5, 2.5, 0],
+              rotate: [0, -8, 4, 0],
+              transition: { duration: 0.6, ease: 'easeInOut' },
+            },
+          }}
+        />
+      </svg>
+    </HoverShell>
+  )
+}
+
+// 7. Animated Shapes Icon (Pre-Learning: triangle hops, square slides, circle pops)
+export function AnimatedShapes({ className = "w-4 h-4", inheritHover = false }) {
+  return (
+    <HoverShell inheritHover={inheritHover}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <motion.path
+          d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"
+          style={{ transformOrigin: 'center' }}
+          variants={{
+            initial: { y: 0, rotate: 0 },
+            hover: { y: [0, -2.5, 0], rotate: [0, -6, 0], transition: { duration: 0.5, ease: 'easeOut' } },
+          }}
+        />
+        <motion.rect
+          x="3" y="14" width="7" height="7" rx="1"
+          style={{ transformOrigin: 'center' }}
+          variants={{
+            initial: { x: 0, rotate: 0 },
+            hover: { x: [0, 1.5, 0], rotate: [0, 10, 0], transition: { duration: 0.5, ease: 'easeOut', delay: 0.07 } },
+          }}
+        />
+        <motion.circle
+          cx="17.5" cy="17.5" r="3.5"
+          style={{ transformOrigin: 'center' }}
+          variants={{
+            initial: { scale: 1 },
+            hover: { scale: [1, 1.3, 0.92, 1], transition: { duration: 0.55, ease: 'easeOut', delay: 0.14 } },
+          }}
+        />
+      </svg>
+    </HoverShell>
+  )
+}
+
+// 8. Animated Palette Icon (Colouring: palette tilts, colour dots pop)
+export function AnimatedPalette({ className = "w-4 h-4", inheritHover = false }) {
+  const dots = [
+    { cx: 13.5, cy: 6.5 },
+    { cx: 17.5, cy: 10.5 },
+    { cx: 8.5, cy: 7.5 },
+    { cx: 6.5, cy: 12.5 },
+  ]
+  return (
+    <HoverShell inheritHover={inheritHover}>
+      <motion.svg
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}
+        style={{ transformOrigin: 'center' }}
+        variants={{
+          initial: { rotate: 0 },
+          hover: { rotate: [0, -7, 5, 0], transition: { duration: 0.6, ease: 'easeInOut' } },
+        }}
+      >
+        {dots.map((d, i) => (
+          <motion.circle
+            key={i}
+            cx={d.cx}
+            cy={d.cy}
+            r="0.5"
+            fill="currentColor"
+            style={{ transformOrigin: 'center' }}
+            variants={{
+              initial: { scale: 1, opacity: 0.85 },
+              hover: {
+                scale: [1, 2.1, 1.25],
+                opacity: 1,
+                transition: { duration: 0.45, delay: i * 0.08, ease: 'easeOut' },
+              },
+            }}
+          />
+        ))}
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </motion.svg>
+    </HoverShell>
   )
 }

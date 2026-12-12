@@ -1,6 +1,32 @@
 import React, { useState, useEffect } from 'react'
-import { AnimatedGithub, AnimatedSparkles } from './icons/AnimatedIcons'
+import { motion } from 'framer-motion'
+import {
+  AnimatedGithub,
+  AnimatedSparkles,
+  AnimatedBookOpen,
+  AnimatedNotebookPen,
+  AnimatedShapes,
+  AnimatedPalette,
+} from './icons/AnimatedIcons'
 import { CATEGORIES } from '../data/categories'
+
+// One animated icon per category in the header. The whole pill is the hover
+// target (motion.a whileHover) and the icon inherits it, so the animation
+// plays wherever the cursor is inside the pill — not only on the icon.
+const CATEGORY_ICONS = {
+  comics: { Icon: AnimatedSparkles, className: 'text-radha-gold' },
+  books: { Icon: AnimatedBookOpen, className: 'text-amber-300' },
+  journals: { Icon: AnimatedNotebookPen, className: 'text-sky-300' },
+  'pre-learning': { Icon: AnimatedShapes, className: 'text-yellow-300' },
+  colouring: { Icon: AnimatedPalette, className: 'text-pink-300' },
+}
+
+function CategoryIcon({ slug, className = 'w-3.5 h-3.5' }) {
+  const entry = CATEGORY_ICONS[slug]
+  if (!entry) return null
+  const { Icon, className: colorClass } = entry
+  return <Icon inheritHover className={`${className} ${colorClass}`} />
+}
 
 export default function Navbar({ route = 'hub' }) {
   const [scrolled, setScrolled] = useState(false)
@@ -57,41 +83,43 @@ export default function Navbar({ route = 'hub' }) {
         </div>
 
         {/* Desktop Category Nav Links */}
-        <div className="hidden md:flex items-center gap-1.5">
+        <div className="hidden lg:flex items-center gap-1">
           {CATEGORIES.map((cat) => (
-            <a
+            <motion.a
               key={cat.slug}
               href={`#/${cat.slug}`}
               className={categoryLinkClasses(cat.slug)}
+              initial="initial"
+              whileHover="hover"
+              whileTap={{ scale: 0.97 }}
             >
-              {cat.slug === 'comics' ? (
-                <span className="flex items-center gap-1.5">
-                  <AnimatedSparkles className="w-3 h-3 text-radha-gold" />
-                  {cat.name}
-                </span>
-              ) : (
-                cat.name
-              )}
-            </a>
+              <span className="flex items-center gap-1.5">
+                <CategoryIcon slug={cat.slug} />
+                {cat.name}
+              </span>
+            </motion.a>
           ))}
         </div>
 
         {/* Right Action: GitHub & Mobile Toggle */}
         <div className="flex items-center gap-3">
-          <a
+          <motion.a
             href="https://github.com/bnreddy-dev/yugala"
             target="_blank"
             rel="noreferrer"
             className="px-3.5 py-1.5 text-xs font-mono uppercase tracking-widest text-washi-200 hover:text-white bg-cosmic-900/70 hover:bg-cosmic-800 border border-washi-300/20 hover:border-radha-gold/50 rounded-lg transition-all flex items-center gap-2 shadow group"
+            initial="initial"
+            whileHover="hover"
+            whileTap={{ scale: 0.97 }}
           >
-            <AnimatedGithub className="w-4 h-4 text-washi-300 group-hover:text-radha-gold transition-colors" />
+            <AnimatedGithub inheritHover className="w-4 h-4 text-washi-300 group-hover:text-radha-gold transition-colors" />
             <span className="hidden sm:inline">GitHub</span>
-          </a>
+          </motion.a>
 
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-washi-200 hover:text-white bg-cosmic-900/60 border border-washi-300/20 rounded-lg"
+            className="lg:hidden p-2 text-washi-200 hover:text-white bg-cosmic-900/60 border border-washi-300/20 rounded-lg"
             aria-label="Toggle Menu"
           >
             <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -107,7 +135,7 @@ export default function Navbar({ route = 'hub' }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-cosmic-950/98 border-b border-radha-gold/30 px-6 py-4 flex flex-col gap-3 backdrop-blur-xl animate-fadeIn">
+        <div className="lg:hidden bg-cosmic-950/98 border-b border-radha-gold/30 px-6 py-4 flex flex-col gap-3 backdrop-blur-xl animate-fadeIn">
           <button
             onClick={goHub}
             className="text-left px-4 py-2 rounded-lg text-sm font-mono uppercase tracking-wider text-washi-100 hover:bg-white/10"
@@ -115,7 +143,7 @@ export default function Navbar({ route = 'hub' }) {
             Yugala Studio — Home
           </button>
           {CATEGORIES.map((cat) => (
-            <a
+            <motion.a
               key={cat.slug}
               href={`#/${cat.slug}`}
               onClick={() => setMobileMenuOpen(false)}
@@ -124,8 +152,14 @@ export default function Navbar({ route = 'hub' }) {
                   ? 'text-radha-gold bg-radha-gold/10'
                   : 'text-washi-200 hover:bg-white/10'
               }`}
+              initial="initial"
+              whileHover="hover"
+              whileTap={{ scale: 0.98 }}
             >
-              <span>{cat.name}</span>
+              <span className="flex items-center gap-2.5">
+                <CategoryIcon slug={cat.slug} className="w-4 h-4" />
+                {cat.name}
+              </span>
               {cat.status === 'soon' && (
                 <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded text-washi-300">
                   Soon
@@ -136,7 +170,7 @@ export default function Navbar({ route = 'hub' }) {
                   3 books
                 </span>
               )}
-            </a>
+            </motion.a>
           ))}
         </div>
       )}
