@@ -52,3 +52,32 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #e63946;
 }
+
+/* Category card illustration motion */
+.art-float, .art-bob, .art-bounce, .art-sway, .art-spin-slow,
+.art-pulse-soft, .art-rise, .art-draw, .art-draw-loop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes artFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+@keyframes artBob { 0%,100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(-6px) rotate(-1deg) } }
+@keyframes artBounce { 0%,100% { transform: translateY(0) } 35% { transform: translateY(-16px) } 55% { transform: translateY(0) } 70% { transform: translateY(-7px) } }
+@keyframes artSway { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(5deg) } }
+@keyframes artSpinSlow { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+@keyframes artPulseSoft { 0%,100% { opacity: 1; transform: scale(1) } 50% { opacity: 0.72; transform: scale(1.07) } }
+@keyframes artRise { 0% { transform: translateY(16px); opacity: 0 } 25% { opacity: 1 } 75% { opacity: 1 } 100% { transform: translateY(-46px); opacity: 0 } }
+@keyframes artDraw { 0% { stroke-dashoffset: 320 } 55%,100% { stroke-dashoffset: 0 } }
+@keyframes artDrawLoop { 0% { stroke-dashoffset: 640; opacity: 0.25 } 45%,80% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: -640; opacity: 0.25 } }
+.art-float { animation: artFloat 4.6s ease-in-out infinite; }
+.art-bob { animation: artBob 5.2s ease-in-out infinite; }
+.art-bounce { animation: artBounce 2.6s ease-in-out infinite; }
+.art-sway { animation: artSway 3.8s ease-in-out infinite; }
+.art-spin-slow { animation: artSpinSlow 26s linear infinite; }
+.art-pulse-soft { animation: artPulseSoft 3.4s ease-in-out infinite; }
+.art-rise { animation: artRise 4.8s ease-in-out infinite; }
+.art-draw { stroke-dasharray: 320; animation: artDraw 4.4s ease-in-out infinite alternate; }
+.art-draw-loop { stroke-dasharray: 640; animation: artDrawLoop 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .art-float, .art-bob, .art-bounce, .art-sway, .art-spin-slow,
+  .art-pulse-soft, .art-rise, .art-draw, .art-draw-loop { animation: none; }
+}

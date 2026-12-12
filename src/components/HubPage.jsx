@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { CATEGORIES } from '../data/categories'
+import CategoryArt from './CategoryArt'
 
 export default function HubPage() {
   const scrollToCategories = () => {
@@ -47,25 +48,13 @@ export default function HubPage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {CATEGORIES.map((cat) => {
-            const Icon = cat.icon
             return (
               <a
                 key={cat.slug}
                 href={`#/${cat.slug}`}
                 className={`group relative rounded-xl overflow-hidden border shadow-2xl transition-all duration-300 hover:scale-[1.03] flex flex-col ${cat.cardClasses}`}
               >
-                {cat.coverImage ? (
-                  <div
-                    className="w-full aspect-[4/3] bg-cover bg-top"
-                    style={{ backgroundImage: `url(${cat.coverImage})` }}
-                  />
-                ) : (
-                  <div
-                    className={`w-full aspect-[4/3] flex items-center justify-center ${cat.iconWrapClasses}`}
-                  >
-                    <Icon className="w-16 h-16" strokeWidth={1.25} />
-                  </div>
-                )}
+                <CategoryArt slug={cat.slug} />
                 <div className="p-5 flex flex-col flex-1">
                   <span
                     className={`inline-block self-start px-2.5 py-0.5 rounded font-mono whitespace-nowrap text-[10px] uppercase tracking-wider font-bold mb-2 ${

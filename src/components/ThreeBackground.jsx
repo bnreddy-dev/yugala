@@ -133,6 +133,8 @@ function FloatingBookCover({ position, rotation, imageUrl, accentColor = '#ffd16
 const CATEGORY_TILES = [
   {
     slug: 'comics',
+    image: './assets/tiles/tile-comics.webp',
+    video: './assets/tiles/tile-comics.mp4',
     label: 'COMICS',
     sublabel: 'Graphic stories',
     colors: ['#1b0b38', '#4c1d95'],
@@ -145,6 +147,8 @@ const CATEGORY_TILES = [
   },
   {
     slug: 'books',
+    image: './assets/tiles/tile-books.webp',
+    video: './assets/tiles/tile-books.mp4',
     label: 'BOOKS',
     sublabel: 'Novels & stories',
     colors: ['#f7f1e3', '#e7d3ab'],
@@ -157,6 +161,8 @@ const CATEGORY_TILES = [
   },
   {
     slug: 'journals',
+    image: './assets/tiles/tile-journals.webp',
+    video: './assets/tiles/tile-journals.mp4',
     label: 'JOURNALS',
     sublabel: 'Write & reflect',
     colors: ['#ffffff', '#d4d4d8'],
@@ -169,6 +175,8 @@ const CATEGORY_TILES = [
   },
   {
     slug: 'pre-learning',
+    image: './assets/tiles/tile-pre-learning.webp',
+    video: './assets/tiles/tile-pre-learning.mp4',
     label: 'PRE-LEARNING',
     sublabel: 'Play & learn',
     colors: ['#fcd34d', '#f59e0b'],
@@ -181,6 +189,8 @@ const CATEGORY_TILES = [
   },
   {
     slug: 'colouring',
+    image: './assets/tiles/tile-colouring.webp',
+    video: './assets/tiles/tile-colouring.mp4',
     label: 'COLOURING',
     sublabel: 'Colour & create',
     colors: ['#fbcfe8', '#bae6fd'],
@@ -398,10 +408,78 @@ function createCategoryTexture(tile) {
   return texture
 }
 
-function FloatingCategoryTile({ tile, position, rotation, scale = 1 }) {
-  const texture = useMemo(() => createCategoryTexture(tile), [tile])
+// Animated tile art: generated illustration brought to life as a short
+// looping video texture. The still image paints first; the video swaps in
+// when it can play. Reduced-motion visitors keep the still.
+function useTileTexture(tile) {
+  const [texture, setTexture] = React.useState(null)
 
-  useEffect(() => () => texture.dispose(), [texture])
+  useEffect(() => {
+    let disposed = false
+    let video = null
+    let videoTexture = null
+
+    const applyCrop = (tex) => {
+      // Tile plane is 2.58 x 3.7 (ratio 0.697); art is taller, so crop
+      // the sides instead of stretching.
+      tex.wrapS = THREE.ClampToEdgeWrapping
+      tex.wrapT = THREE.ClampToEdgeWrapping
+      tex.repeat.set(0.84, 1)
+      tex.offset.set(0.08, 0)
+      tex.colorSpace = THREE.SRGBColorSpace
+      tex.anisotropy = 4
+      return tex
+    }
+
+    const imageTexture = applyCrop(new THREE.TextureLoader().load(tile.image))
+    setTexture(imageTexture)
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Only load the animated version once it actually exists on the site;
+    // until then the still illustration carries the tile.
+    if (!reduced && tile.video) {
+      fetch(tile.video, { method: 'HEAD' })
+        .then((res) => {
+          if (!res.ok || disposed) return
+          startVideo()
+        })
+        .catch(() => {})
+    }
+
+    function startVideo() {
+      video = document.createElement('video')
+      video.src = tile.video
+      video.muted = true
+      video.loop = true
+      video.playsInline = true
+      video.preload = 'auto'
+      video.crossOrigin = 'anonymous'
+      video.addEventListener('canplay', () => {
+        if (disposed) return
+        videoTexture = applyCrop(new THREE.VideoTexture(video))
+        setTexture(videoTexture)
+        video.play().catch(() => {})
+      })
+      video.load()
+    }
+
+    return () => {
+      disposed = true
+      if (video) {
+        video.pause()
+        video.removeAttribute('src')
+        video.load()
+      }
+      if (videoTexture) videoTexture.dispose()
+      imageTexture.dispose()
+    }
+  }, [tile])
+
+  return texture
+}
+
+function FloatingCategoryTile({ tile, position, rotation, scale = 1 }) {
+  const texture = useTileTexture(tile)
 
   return (
     <Float speed={1.35} rotationIntensity={0.16} floatIntensity={0.34}>
