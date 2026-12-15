@@ -63,7 +63,7 @@ export default function App() {
         <div key={route} className="flex flex-col page-switch-in">
           {route === 'hub' && <HubPage />}
           {route === 'comics' && <ComicsPage />}
-          {category && category.status === 'soon' && (
+          {category && category.slug !== 'comics' && (
             <CategoryPage category={category} />
           )}
         </div>

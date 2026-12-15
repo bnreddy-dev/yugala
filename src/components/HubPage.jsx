@@ -86,8 +86,8 @@ export default function HubPage() {
         </div>
 
         <p className="text-center text-washi-200/85 text-sm font-light mt-10">
-          Comics are free to read here. Books, journals, pre-learning and
-          colouring titles are coming soon.
+          Comics are free to read here. Books and colouring are now on
+          Amazon. Journals and pre-learning are coming soon.
         </p>
       </section>
 
